@@ -85,6 +85,20 @@ const projectsData = {
             "img/projeto3-2.png",
             "img/projeto3-3.png"
         ]
+    },
+    4: {
+        eyebrow: "projeto acadêmico em desenvolvimento",
+        title: "Panna Assets",
+        description: "Sistema web ainda em desenvolvimento, realizado em parceria entre a Fatec Votorantim e a empresa Panna. O projeto busca centralizar a gestão de equipamentos, acompanhar transferências, registrar chamados e organizar manutenções preventivas e corretivas. Atualmente, conta com um protótipo funcional de front-end, com evolução prevista para integração com back-end e banco de dados.",
+        techs: ["HTML", "CSS", "JavaScript"],
+        github: "https://github.com/saragongora/pannaAssets",
+        live: "https://pannaassets.vercel.app/",
+        images: [
+            "img/projeto4-1.png",
+            "img/projeto4-2.png",
+            "img/projeto4-3.png",
+            "img/projeto4-4.png"
+        ]
     }
 };
 
@@ -136,12 +150,18 @@ function openProjectModal(id) {
         modalTechs.appendChild(span);
     });
 
-    modalGithub.href = data.github;
+    // Oculta o link de código quando não há repositório informado.
+    modalGithub.hidden = !data.github;
+    modalGithub.style.display = data.github ? "" : "none";
+    modalGithub.href = data.github || "#";
     modalLive.href = data.live;
 
     currentImages = data.images;
     currentImageIndex = 0;
-    updateGalleryImage();
+    // Projetos sem capturas usam apenas o conteúdo textual do modal.
+    modal.classList.toggle("no-gallery", currentImages.length === 0);
+    if (currentImages.length) updateGalleryImage();
+    else galleryImage.removeAttribute("src");
 
     modal.classList.add("active");
     document.body.classList.add("modal-open");

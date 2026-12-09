@@ -1623,3 +1623,11 @@ body.modal-open { overflow: hidden; }
     .modal-actions { flex-direction: column; }
     .modal-actions .btn { justify-content: center; }
 }
+
+/* Panna Assets e suporte a projetos sem galeria de imagens. */
+.project-four { background: #b9a9df; }
+@media (min-width: 901px) {
+    .projects-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.project-modal.no-gallery .project-modal-gallery { display: none; }
+.project-modal.no-gallery .project-modal-card { grid-template-columns: 1fr; width: min(600px, 100%); }
